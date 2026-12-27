@@ -3,12 +3,14 @@
    ========================================== */
 
 const state = {
-  doiName: "Via",
+  doiName: "awaa",
   senderName: "aku",
-  proposalText: "sebenernya aku udah lama banget nyimpen perasaan ini ke kamu, Devia... tiap hari ada kamu tuh bikin hari-hariku jauh lebih bahagia. jadi hari ini aku mau nanya langsung aja: <strong>Via, kamu mau gak jadi pacar aku?</strong>",
-  praiseText: "jujur ya Via, dari pertama kenal kamu tuh aku udah kagum banget. kamu orangnya manis, lucu, terus senyum kamu selalu bisa bikin hari-hariku yang capek jadi seru lagi. makasih ya udah hadir dan nemenin aku.",
-  doiPhotos: ["assets/photo_1.jpg", "assets/photo_2.jpg", "assets/photo_3.jpg", "assets/photo_4.jpg"],
+  whatsappNumber: "628388017459", // format internasional tanpa '+' atau spasi
+  proposalText: "sebenernya aku udah lama banget nyimpen perasaan ini ke kamu, Fadwa... tiap hari ada kamu tuh bikin hari-hariku jauh lebih bahagia. jadi hari ini aku mau nanya langsung aja: <strong>awaa, kamu mau gak jadi pacar aku?</strong>",
+  praiseText: "jujur ya awaa, dari pertama kenal kamu tuh aku udah kagum banget. kamu orangnya manis, lucu, terus senyum kamu selalu bisa bikin hari-hariku yang capek jadi seru lagi. makasih ya udah hadir dan nemenin aku.",
+  doiPhotos: ["assets/photo_1.jpeg", "assets/photo_2.jpeg", "assets/photo_3.jpeg", "assets/photo_4.jpeg"],
   discordWebhook: "https://discord.com/api/webhooks/1537412788295831632/29FxLi7XLwZfIuSuCumO6m-HUTdUsEY2e0yaC0wBHuyeKA0h7YSV10GP2Yge1VBlKOay",
+  discordWebhook: "https://discord.com/api/webhooks/ID_BARU/TOKEN_BARU",
   musicUrl: "assets/Bruno Mars - Risk It All.mp3",
   placedPieces: 0,
   selectedPieceIdx: null,
@@ -25,14 +27,14 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function loadSavedSettings() {
-  const saved = localStorage.getItem("nembak_app_settings");
+  const saved = localStorage.getItem("nembak_app_settings_v2");
   if (saved) {
-    try { Object.assign(state, JSON.parse(saved)); } catch (e) {}
+    try { Object.assign(state, JSON.parse(saved)); } catch (e) { }
   }
 }
 
 function saveSettings() {
-  localStorage.setItem("nembak_app_settings", JSON.stringify({
+  localStorage.setItem("nembak_app_settings_v2", JSON.stringify({
     doiName: state.doiName,
     senderName: state.senderName,
     proposalText: state.proposalText,
@@ -48,12 +50,12 @@ function saveSettings() {
 }
 
 function resetSettings() {
-  localStorage.removeItem("nembak_app_settings");
-  state.doiName = "Via";
+  localStorage.removeItem("nembak_app_settings_v2");
+  state.doiName = "awaa";
   state.senderName = "aku";
-  state.proposalText = "sebenernya aku udah lama banget nyimpen perasaan ini ke kamu, Devia... tiap hari ada kamu tuh bikin hari-hariku jauh lebih bahagia. jadi hari ini aku mau nanya langsung aja: <strong>Via, kamu mau gak jadi pacar aku?</strong>";
-  state.praiseText = "jujur ya Via, dari pertama kenal kamu tuh aku udah kagum banget. kamu orangnya manis, lucu, terus senyum kamu selalu bisa bikin hari-hariku yang capek jadi seru lagi. makasih ya udah hadir dan nemenin aku.";
-  state.doiPhotos = ["assets/photo_1.jpg", "assets/photo_2.jpg", "assets/photo_3.jpg", "assets/photo_4.jpg"];
+  state.proposalText = "sebenernya aku udah lama banget nyimpen perasaan ini ke kamu, awaa... tiap hari ada kamu tuh bikin hari-hariku jauh lebih bahagia. jadi hari ini aku mau nanya langsung aja: <strong>awaa, kamu mau gak jadi pacar aku?</strong>";
+  state.praiseText = "jujur ya awaa, dari pertama kenal kamu tuh aku udah kagum banget. kamu orangnya manis, lucu, terus senyum kamu selalu bisa bikin hari-hariku yang capek jadi seru lagi. makasih ya udah hadir dan nemenin aku.";
+  state.doiPhotos = ["assets/photo_1.jpeg", "assets/photo_2.jpeg", "assets/photo_3.jpeg", "assets/photo_4.jpeg"];
   state.discordWebhook = "https://discord.com/api/webhooks/1537412788295831632/29FxLi7XLwZfIuSuCumO6m-HUTdUsEY2e0yaC0wBHuyeKA0h7YSV10GP2Yge1VBlKOay";
   state.musicUrl = "assets/Bruno Mars - Risk It All.mp3";
   updateDOMWithState();
@@ -65,7 +67,15 @@ function resetSettings() {
 function updateDOMWithState() {
   document.querySelectorAll(".doi-name").forEach(el => el.textContent = state.doiName);
   document.querySelectorAll(".sender-name").forEach(el => el.textContent = state.senderName);
-  
+
+  const waBtn = document.getElementById("btn-wa-reply");
+  if (waBtn) {
+    const num = (state.whatsappNumber || "").replace(/\D/g, "");
+    const msg = encodeURIComponent(`Hai ${state.senderName}, aku udah selesai nyusun puzzle-nya!`);
+    waBtn.href = num ? `https://wa.me/${num}?text=${msg}` : "#";
+    waBtn.style.display = num ? "inline-flex" : "none";
+  }
+
   const proposalEl = document.getElementById("proposal-text");
   if (proposalEl) proposalEl.innerHTML = state.proposalText;
 
@@ -74,7 +84,7 @@ function updateDOMWithState() {
 
   for (let i = 0; i < 4; i++) {
     const photoEl = document.getElementById(`doi-photo-${i + 1}`);
-    if (photoEl) photoEl.src = (state.doiPhotos && state.doiPhotos[i]) || `assets/photo_${i + 1}.jpg`;
+    if (photoEl) photoEl.src = (state.doiPhotos && state.doiPhotos[i]) || `assets/photo_${i + 1}.jpeg`;
   }
 
   const bgMusic = document.getElementById("bg-music");
@@ -96,7 +106,7 @@ function sendDiscordNotification(eventStatus) {
       username: "Kabar Dari Doi",
       avatar_url: "https://cdn-icons-png.flaticon.com/512/2904/2904838.png",
       embeds: [{
-        title: "YAAAY! Via mau jadi pacar lu!!",
+        title: "YAAAY! awaa mau jadi pacar lu!!",
         description: `**${state.doiName}** baru aja selesai nyusun puzzle hati merah. doi resmi jadian sama lu hari ini!`,
         color: 16731003,
         fields: [
@@ -113,7 +123,7 @@ function sendDiscordNotification(eventStatus) {
       username: "Kabar Dari Doi",
       avatar_url: "https://cdn-icons-png.flaticon.com/512/1077/1077035.png",
       embeds: [{
-        title: "wkwk Via sempet iseng mau milih hati retak",
+        title: "wkwk awaa sempet iseng mau milih hati retak",
         description: `tenang bro, begitu **${state.doiName}** pencet hati retak langsung dikasih popup suruh susun yang utuh`,
         color: 16753920,
         fields: [
@@ -130,7 +140,7 @@ function sendDiscordNotification(eventStatus) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
-  }).catch(() => {});
+  }).catch(() => { });
 }
 
 // --- PUZZLE ---
@@ -151,7 +161,7 @@ function initPuzzleGame() {
   slots.forEach((slot, idx) => {
     slot.innerHTML = `<span class="slot-hint">${idx + 1}</span>`;
     slot.classList.remove("filled", "drag-over");
-    
+
     slot.addEventListener("dragover", (e) => { e.preventDefault(); slot.classList.add("drag-over"); });
     slot.addEventListener("dragleave", () => { slot.classList.remove("drag-over"); });
     slot.addEventListener("drop", (e) => {
@@ -253,7 +263,7 @@ function startBgMusic() {
     isMusicPlaying = true;
     const vinyl = document.getElementById("vinyl-record");
     if (vinyl) vinyl.classList.add("spin");
-  }).catch(() => {});
+  }).catch(() => { });
 }
 
 function initAudio() {
@@ -296,7 +306,7 @@ function playChimeSound(freq = 523.25, type = "sine") {
     gain.connect(ctx.destination);
     osc.start();
     osc.stop(ctx.currentTime + 0.5);
-  } catch (e) {}
+  } catch (e) { }
 }
 
 function playVictoryFanfare() {
@@ -438,7 +448,7 @@ function initEvents() {
   const btnSaveSettings = document.getElementById("btn-save-settings");
   if (btnSaveSettings) {
     btnSaveSettings.addEventListener("click", () => {
-      state.doiName = document.getElementById("input-doi-name").value.trim() || "Via";
+      state.doiName = document.getElementById("input-doi-name").value.trim() || "awaa";
       state.senderName = document.getElementById("input-sender-name").value.trim() || "aku";
       state.proposalText = document.getElementById("input-proposal").value.trim() || state.proposalText;
       state.praiseText = document.getElementById("input-praise").value.trim() || state.praiseText;

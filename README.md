@@ -1,4 +1,4 @@
-# Website Nembak Pacar 💖 - Put Us Back Together (Devia / Via)
+<!-- # Website Nembak Pacar 💖 - Put Us Back Together (Devia / Via)
 
 Website interaktif romantis untuk menyatakan perasaan (nembak pacar) dengan game puzzle Hati interaktif, musik *About You - The 1975*, animasi kelopak bunga sakura, dan **Notifikasi Realtime ke Discord Webhook**!
 
@@ -21,4 +21,4 @@ Klik ikon pensil di pojok kiri atas untuk mengubah:
 - Nama Pengirim
 - Nomor WhatsApp
 - URL Discord Webhook
-- Link Musik MP3
+- Link Musik MP3 -->
