@@ -6,11 +6,10 @@ const state = {
   doiName: "awaa",
   senderName: "aku",
   whatsappNumber: "628388017459", // format internasional tanpa '+' atau spasi
-  proposalText: "sebenernya aku udah lama banget nyimpen perasaan ini ke kamu, Fadwa... tiap hari ada kamu tuh bikin hari-hariku jauh lebih bahagia. jadi hari ini aku mau nanya langsung aja: <strong>awaa, kamu mau gak jadi pacar aku?</strong>",
-  praiseText: "jujur ya awaa, dari pertama kenal kamu tuh aku udah kagum banget. kamu orangnya manis, lucu, terus senyum kamu selalu bisa bikin hari-hariku yang capek jadi seru lagi. makasih ya udah hadir dan nemenin aku.",
+  proposalText: "jujur aja agak gengsi gimana gitu (dikit) tapi yasudahlah ya,jadii... <strong> kamu mau gak jadi pacar aku?</strong>",
+  praiseText: "jujur ya awaa, dari pertama liat kamu tuh aku kira orgnya jutek + ga asik.eh tapi ternyata kamu orangnya udah mah cantik, lucu, pinter lagi.makasih ya udah mau sama orang kaya aku hahah.",
   doiPhotos: ["assets/photo_1.jpeg", "assets/photo_2.jpeg", "assets/photo_3.jpeg", "assets/photo_4.jpeg"],
-  discordWebhook: "https://discord.com/api/webhooks/1537412788295831632/29FxLi7XLwZfIuSuCumO6m-HUTdUsEY2e0yaC0wBHuyeKA0h7YSV10GP2Yge1VBlKOay",
-  discordWebhook: "https://discord.com/api/webhooks/ID_BARU/TOKEN_BARU",
+  discordWebhook: "https://discord.com/api/webhooks/1586928900083159063/JSw7nTPVMKCXEHtVQA1IbgNSznWKys45uoNPsjIz8Tu0HMUdR53EdJYxViiwiYWQ91_R",
   musicUrl: "assets/Bruno Mars - Risk It All.mp3",
   placedPieces: 0,
   selectedPieceIdx: null,
@@ -53,10 +52,10 @@ function resetSettings() {
   localStorage.removeItem("nembak_app_settings_v2");
   state.doiName = "awaa";
   state.senderName = "aku";
-  state.proposalText = "sebenernya aku udah lama banget nyimpen perasaan ini ke kamu, awaa... tiap hari ada kamu tuh bikin hari-hariku jauh lebih bahagia. jadi hari ini aku mau nanya langsung aja: <strong>awaa, kamu mau gak jadi pacar aku?</strong>";
-  state.praiseText = "jujur ya awaa, dari pertama kenal kamu tuh aku udah kagum banget. kamu orangnya manis, lucu, terus senyum kamu selalu bisa bikin hari-hariku yang capek jadi seru lagi. makasih ya udah hadir dan nemenin aku.";
+  state.proposalText = "jujur aja agak gengsi gimana gitu (dikit) tapi yasudahlah ya,jadii... <strong> kamu mau gak jadi pacar aku?</strong>";
+  state.praiseText = "jujur ya awaa, dari pertama liat kamu tuh aku kira orgnya jutek + ga asik.eh tapi ternyata kamu orangnya udah mah cantik, lucu, pinter lagi.makasih ya udah mau sama orang kaya aku hahah.";
   state.doiPhotos = ["assets/photo_1.jpeg", "assets/photo_2.jpeg", "assets/photo_3.jpeg", "assets/photo_4.jpeg"];
-  state.discordWebhook = "https://discord.com/api/webhooks/1537412788295831632/29FxLi7XLwZfIuSuCumO6m-HUTdUsEY2e0yaC0wBHuyeKA0h7YSV10GP2Yge1VBlKOay";
+  state.discordWebhook = "https://discord.com/api/webhooks/1586928900083159063/JSw7nTPVMKCXEHtVQA1IbgNSznWKys45uoNPsjIz8Tu0HMUdR53EdJYxViiwiYWQ91_R";
   state.musicUrl = "assets/Bruno Mars - Risk It All.mp3";
   updateDOMWithState();
   initPuzzleGame();
@@ -71,7 +70,7 @@ function updateDOMWithState() {
   const waBtn = document.getElementById("btn-wa-reply");
   if (waBtn) {
     const num = (state.whatsappNumber || "").replace(/\D/g, "");
-    const msg = encodeURIComponent(`Hai ${state.senderName}, aku udah selesai nyusun puzzle-nya!`);
+    const msg = encodeURIComponent(`Halooww ${state.senderName}, aku udah selesai nyusun puzzle nyaa`);
     waBtn.href = num ? `https://wa.me/${num}?text=${msg}` : "#";
     waBtn.style.display = num ? "inline-flex" : "none";
   }
