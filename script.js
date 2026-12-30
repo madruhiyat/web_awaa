@@ -6,7 +6,7 @@ const state = {
   doiName: "awaa",
   senderName: "aku",
   whatsappNumber: "628388017459", // format internasional tanpa '+' atau spasi
-  proposalText: "jujur aja agak gengsi gimana gitu (dikit) tapi yasudahlah ya,jadii... <strong> kamu mau gak jadi pacar aku?</strong>",
+  proposalText: "jujurr dah lama banget pengen bilang ini tapi takut kamu ga bahagia sama aku, maap ya kalo kamu jadi nunggu tapi jangan geli pliss ,jadii... <strong> kamu mau gak jadi pacar aku?</strong>",
   praiseText: "jujur ya awaa, dari pertama liat kamu tuh aku kira orgnya jutek + ga asik.eh tapi ternyata kamu orangnya udah mah cantik, lucu, pinter lagi.makasih ya udah mau sama orang kaya aku hahah.",
   doiPhotos: ["assets/photo_1.jpeg", "assets/photo_2.jpeg", "assets/photo_3.jpeg", "assets/photo_4.jpeg"],
   discordWebhook: "https://discord.com/api/webhooks/1586928900083159063/JSw7nTPVMKCXEHtVQA1IbgNSznWKys45uoNPsjIz8Tu0HMUdR53EdJYxViiwiYWQ91_R",
@@ -52,7 +52,7 @@ function resetSettings() {
   localStorage.removeItem("nembak_app_settings_v2");
   state.doiName = "awaa";
   state.senderName = "aku";
-  state.proposalText = "jujur aja agak gengsi gimana gitu (dikit) tapi yasudahlah ya,jadii... <strong> kamu mau gak jadi pacar aku?</strong>";
+  state.proposalText = "jujurr dah lama banget pengen bilang ini tapi takut kamu ga bahagia sama aku, maap ya kalo kamu jadi nunggu tapi jangan geli pliss,jadii... <strong> kamu mau gak jadi pacar aku?</strong>";
   state.praiseText = "jujur ya awaa, dari pertama liat kamu tuh aku kira orgnya jutek + ga asik.eh tapi ternyata kamu orangnya udah mah cantik, lucu, pinter lagi.makasih ya udah mau sama orang kaya aku hahah.";
   state.doiPhotos = ["assets/photo_1.jpeg", "assets/photo_2.jpeg", "assets/photo_3.jpeg", "assets/photo_4.jpeg"];
   state.discordWebhook = "https://discord.com/api/webhooks/1586928900083159063/JSw7nTPVMKCXEHtVQA1IbgNSznWKys45uoNPsjIz8Tu0HMUdR53EdJYxViiwiYWQ91_R";
